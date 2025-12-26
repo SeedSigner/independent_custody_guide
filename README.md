@@ -76,7 +76,7 @@ It also makes sense to list what you'll need early on so you can have an idea of
  
 <p>
  
-Sparrow is a software program that runs on each of the Big-3 computer OS platforms (Windows, Mac, Linux), and that can be described as a bitcoin "wallet coordinator". What this designation means is that while you can absolutely use it for single-signature wallets, a big part of Sparrow's value proposition is that you can use it to take multiple bitcoin private keys and "coordinate" them into a multi-signature wallet. Sparrow is designed to be run on a computer with an active intenet connection, and also manages your wallet's interaction with the larger bitcoin protocol.
+Sparrow is a software program that runs on each of the Big-3 computer OS platforms (Windows, Mac, Linux), and that can be described as a bitcoin "wallet coordinator". What this designation means is that while you can absolutely use it for single-signature wallets, a big part of Sparrow's value proposition is that you can use it to take multiple bitcoin private keys and "coordinate" them into a multi-signature wallet. Sparrow is designed to be run on a computer with an active internet connection, and also manages your wallet's interaction with the larger bitcoin protocol.
 
 "Specter Desktop" (https://specter.solutions) is another high-quality software program that can be used to create and manage multi-signature bitcoin wallets, with functionality similar to Sparrow (side note: Specter also created & maintains an an airgapped DIY bitcoin signing device project that was a big part of the inspiration for SeedSigner; more info at https://github.com/cryptoadvance/specter-diy). Specter Desktop generally requires users to have/operate a full bitcoin node, which could be a standalone, purpose-built computer, or could be an instance of the bitcoin core software (https://github.com/bitcoin/bitcoin/releases) running on the same system where Specter Desktop is installed. Though running a full node is unarguably a more secure, more private way to access the bitcoin protocol (and something I personally think that most bitcoiners should do, or aspire to do), I didn't want it to be a deal-breaking requirement for this guide. As it also is with privacy, digging into bitcoin is a process and people should understand that you don't have to accomplish everything to become the "perfect" bitcoiner all at once. Responsibly undertaking self-custody in the proper way is a big enough task in and of itself.
 
@@ -109,11 +109,11 @@ Like most analogies, this one breaks down as you get deeper into the technical d
 ### Multi-signature wallet advantages:
 - Introduces fault-tolerance to bitcoin storage (no more single-point-of-failure)
 - Allows for physical, geographic distribution of the keys that make up a given wallet
-- Facilitates the distibution of custody among multiple, disparate parties
-- Allows for the use of muliple different hardware/software security models among cosigners
+- Facilitates the distribution of custody among multiple, disparate parties
+- Allows for the use of multiple different hardware/software security models among cosigners
 
 ### Multi-signature wallet disadvantages:
-- Increased techncial complexity that could result in loss of funds
+- Increased technical complexity that could result in loss of funds
 - Increased volume of information that needs to be stored/maintained
 - Users making multiple mistakes could still result in loss of funds
 
@@ -147,22 +147,22 @@ Flaxman's idea of using a computer with no means of wireless communication to ca
 
 After coding a supplemental dice-to-seed module that would convert 99 dice rolls into a 24-word seed phrase, I started to look for more use cases for my new "toy". I realized that with the addition of an inexpensive, Raspberry Pi-compatible camera, I might be able to replicate the core air-gapped transaction-signing ability of the Specter-DIY.
 
-With some more stackoverflow-intensive research and coding, I was able to replicate the DIY's basic QR-exchange signing process, and at this point the full concept of SeedSigner had been born. An issue still remained however relative to private keys: would you really want this little device to remember your private keys? Given the absence of any kind of secure enclave technology in the Raspberry Pi platform that would be able to provide users with some assurance their private key was being stored securely, the resounding answer was a "no" -- you would definiely not want this device storing secrets that safeguard your bitcoin.
+With some more stackoverflow-intensive research and coding, I was able to replicate the DIY's basic QR-exchange signing process, and at this point the full concept of SeedSigner had been born. An issue still remained however relative to private keys: would you really want this little device to remember your private keys? Given the absence of any kind of secure enclave technology in the Raspberry Pi platform that would be able to provide users with some assurance their private key was being stored securely, the resounding answer was a "no" -- you would definitely not want this device storing secrets that safeguard your bitcoin.
 
-The solution to this problem was once again found in my experiences in the forensic lab. To acquire data from hard drives in a forensically defensible manner, examiners will commonly use linux-based "live" operating systems. These forensic live-OS tools allow you to power on an evidentiary computer, connect an evidentiary-collection hard drive, and essentially use a “bad guy’s” computer to acquire the data from its own internal storage location(s). The defining characteristic of these forensic live operating systems is that they operate entirely in the target computer's memory such that after you power the target system off, no persistent, residual data from the acquisition process is left behind. This process is possible because data in computer RAM/memory is “volatile”, meaning it is permanently lost when power is removed from the hardware. If my little handheld signing device was engineeried explicity to **not** remember private keys (only utilizing the keys as python variables in active memory), the issue of securely storing a key on the signing device could be avoided altogether. And not storing keys meant that the device could in theory be safely used with multiple keys, obviating the need for a dedicated hardware device for each private key within a multi-signature wallet!
+The solution to this problem was once again found in my experiences in the forensic lab. To acquire data from hard drives in a forensically defensible manner, examiners will commonly use linux-based "live" operating systems. These forensic live-OS tools allow you to power on an evidentiary computer, connect an evidentiary-collection hard drive, and essentially use a “bad guy’s” computer to acquire the data from its own internal storage location(s). The defining characteristic of these forensic live operating systems is that they operate entirely in the target computer's memory such that after you power the target system off, no persistent, residual data from the acquisition process is left behind. This process is possible because data in computer RAM/memory is “volatile”, meaning it is permanently lost when power is removed from the hardware. If my little handheld signing device was engineered explicitly to **not** remember private keys (only utilizing the keys as python variables in active memory), the issue of securely storing a key on the signing device could be avoided altogether. And not storing keys meant that the device could in theory be safely used with multiple keys, obviating the need for a dedicated hardware device for each private key within a multi-signature wallet!
 
 <p align="center">
 <img src="https://github.com/SeedSigner/independent_custody_guide/blob/main/images/seedsigner_components.jpeg" width="450">
 </p>
 
-The bill-of-materials cost for my physically-disconnected, wireless-incapable, amnesiac device came to approximately $35, a satifying result for my inner cheapskate. But as I shared my idea for a signing device with others bitcoiners, privacy-related advantages associated with the tool also emerged. Because a SeedSigner is not built from any components that are recognizably identified as bitcoin-specific by most people, they can be acquired without signaling an intention to build a bitcoin signing device to a merchant or anyone else, or a desire to interact with the bitcoin network. For those with strong privacy concerns, this is a highly desirable feature. And for those living in parts of the world where bitcoin use is discouraged or outright banned (thus making it difficult to securely and reliably source hardware wallets) SeedSigner can provide a more secure way to secretly save with bitcoin.
+The bill-of-materials cost for my physically-disconnected, wireless-incapable, amnesiac device came to approximately $35, a satisfying result for my inner cheapskate. But as I shared my idea for a signing device with others bitcoiners, privacy-related advantages associated with the tool also emerged. Because a SeedSigner is not built from any components that are recognizably identified as bitcoin-specific by most people, they can be acquired without signaling an intention to build a bitcoin signing device to a merchant or anyone else, or a desire to interact with the bitcoin network. For those with strong privacy concerns, this is a highly desirable feature. And for those living in parts of the world where bitcoin use is discouraged or outright banned (thus making it difficult to securely and reliably source hardware wallets) SeedSigner can provide a more secure way to secretly save with bitcoin.
 
 The story behind how SeedSigner came into existence highlights the device's advantages, but to condense them more explicitly:
 
 - Operation-in-isolation (no USB/WiFi/Bluetooth) dramatically reduces attack vectors
 - Low build cost makes the device accessible to more people in more parts of the world
 - Statelessness makes using SeedSigner with multiple seeds and/or multiple wallets feasible
-- Underlying fully-FOSS softare architecture makes independent build-yourself-from-source possible
+- Underlying fully-FOSS software architecture makes independent build-yourself-from-source possible
 - Use of non-bitcoin-specific hardware can greatly enhance user privacy
 
 <p align="center">
@@ -298,7 +298,7 @@ This display + controls module can commonly be acquired for $15 or less, though 
 <img src="https://github.com/SeedSigner/independent_custody_guide/blob/main/images/waveshare_hat.PNG" width="450">
 </p>
 
-Builders purchasing their own components should be ensure the display + controls module they order has the 240x240 pixel designation, as Waveshare offers several display + control modules with similar hardware profiles, but that will not be compatible with the released SeedSigner software.
+Builders purchasing their own components should ensure the display + controls module they order has the 240x240 pixel designation, as Waveshare offers several display + control modules with similar hardware profiles, but that will not be compatible with the released SeedSigner software.
 
 ### Raspberry Pi compatible camera (with a Zero-compatible cable)
 
@@ -382,7 +382,7 @@ With SeedSigner, from the main menu navigate to:
 <img src="https://github.com/SeedSigner/independent_custody_guide/blob/main/images/seedsigner_create_seed_from_image.png" width="750">
 </p>
 
-After choosing the length of your mmemonic, you will then be presented with a screen detailling your 12 or 24 word seed that represent the private key you just created. Write these words down and double-check the accuracy of what you copied using the "Verify Backup" option. After verifying you've correctly written the words down, you have the option to apply an additional (BIP-39) passphrase to the seed phrase before finalizing it for use on the device. Use a passphrase won't be covered in this guide, but just be aware that if you choose to add a passphrase to a given seed, the passphrase transforms the private key represented by your seed into a completely new private key that can't be accessed without both the seed phrase **AND** the correct passprase. 
+After choosing the length of your mnemonic, you will then be presented with a screen detailing your 12 or 24 word seed that represent the private key you just created. Write these words down and double-check the accuracy of what you copied using the "Verify Backup" option. After verifying you've correctly written the words down, you have the option to apply an additional (BIP-39) passphrase to the seed phrase before finalizing it for use on the device. Use a passphrase won't be covered in this guide, but just be aware that if you choose to add a passphrase to a given seed, the passphrase transforms the private key represented by your seed into a completely new private key that can't be accessed without both the seed phrase **AND** the correct passphrase. 
 
 After selected "Done" to finalize the seed, next, you will have the opportunity to access SeedSigner's manual transcription interface in order to export your private key in the form of a SeedQR. This process is optional but recommended, because the process  allows you to record your seed phrase as a single-frame QR code that can be used to quickly and easily import your private key into SeedSigner in the future. To begin the transcription process, from your loaded seed menu navigate to:
 
